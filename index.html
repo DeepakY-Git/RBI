@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBI Assistant Prep Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <div class="brand">
+      <p class="label">RBI Assistant</p>
+      <h1>Prelims-First Prep Portal</h1>
+    </div>
+    <div class="exam-date-wrap">
+      <label for="examDate">Exam Date</label>
+      <input id="examDate" type="date" />
+      <p id="countdown">Set your date to track urgency.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel spotlight">
+      <h2>Cutoff Strategy Radar</h2>
+      <p>
+        Focus is to stay above trend cutoffs. Use a safety buffer and track your latest scores.
+      </p>
+      <p id="backendStatus" class="backend-status">Backend: checking connection...</p>
+      <div class="cutoff-grid">
+        <article class="metric">
+          <h3>Trend Range</h3>
+          <p id="trendRange">58 - 68 (recent Prelims trends)</p>
+        </article>
+        <article class="metric success">
+          <h3>Safe Target</h3>
+          <p id="safeTarget">73+</p>
+        </article>
+        <article class="metric">
+          <h3>Latest Mock</h3>
+          <input id="latestMock" type="number" min="0" max="100" placeholder="Enter score /100" />
+        </article>
+      </div>
+      <div class="progress-line">
+        <label for="latestMock">Above Cutoff Probability</label>
+        <div class="bar">
+          <div id="probabilityBar"></div>
+        </div>
+        <p id="probabilityText">Add your latest mock score.</p>
+      </div>
+    </section>
+
+    <section class="panel slot-plan">
+      <h2>2-Hour Slot After 6 PM</h2>
+      <p>Set your daily execution here, then run with timer blocks.</p>
+      <div class="slot-grid">
+        <div class="slot-card">
+          <h3>Block 1</h3>
+          <p>6:15 - 7:00 PM</p>
+          <select id="block1">
+            <option>Quant Concepts + Drill</option>
+            <option>Reasoning Concepts + Drill</option>
+            <option>English Concepts + Drill</option>
+            <option>PYQ Extraction</option>
+          </select>
+        </div>
+        <div class="slot-card">
+          <h3>Block 2</h3>
+          <p>7:00 - 7:40 PM</p>
+          <select id="block2">
+            <option>Timed Topic Test</option>
+            <option>Sectional Test (Prelims)</option>
+            <option>Speed Maths + Series</option>
+            <option>Puzzle Practice</option>
+          </select>
+        </div>
+        <div class="slot-card">
+          <h3>Block 3</h3>
+          <p>7:40 - 8:15 PM</p>
+          <select id="block3">
+            <option>Error Log + Revision</option>
+            <option>Wrong Q Reattempt</option>
+            <option>Short Notes + Formula Revision</option>
+            <option>Mock Analysis</option>
+          </select>
+        </div>
+      </div>
+      <button id="savePlan" class="btn">Save Today Plan</button>
+      <p id="planStatus" class="subtle">No plan saved yet.</p>
+    </section>
+
+    <section class="panel prelims-focus">
+      <h2>Prelims Master Board</h2>
+      <p>Track high-priority topics first to push score above cutoff.</p>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </section>
+
+    <section class="panel test-zone">
+      <h2>Mini Test Zone (Inside Portal)</h2>
+      <p>Quick timed quiz for concept confidence. Start with one subject daily.</p>
+      <div class="test-controls">
+        <select id="testSubject">
+          <option value="quant">Quantitative Aptitude</option>
+          <option value="reasoning">Reasoning Ability</option>
+          <option value="english">English Language</option>
+        </select>
+        <button id="startTest" class="btn">Start 5-Question Test</button>
+      </div>
+      <div id="testContainer" class="test-container hidden"></div>
+      <div class="history-wrap">
+        <h3>Saved Mock History</h3>
+        <ul id="mockHistory"></ul>
+      </div>
+    </section>
+
+    <section class="panel exam-sim">
+      <h2>Prelims Exam Simulator</h2>
+      <p>Realistic flow: section timer, question palette, and negative marking.</p>
+      <div class="test-controls">
+        <select id="examMode">
+          <option value="full">Full Pattern (100 Q, 60 min)</option>
+          <option value="quick">Quick Pattern (30 Q, 18 min)</option>
+        </select>
+        <label class="inline-toggle"><input id="adaptiveMode" type="checkbox" /> Adaptive Mode</label>
+        <button id="startExam" class="btn">Start Exam Mode</button>
+      </div>
+      <p id="examStatus" class="subtle">Not started.</p>
+      <div id="examContainer" class="test-container hidden"></div>
+      <div class="history-wrap">
+        <h3>Saved Exam Attempts</h3>
+        <ul id="examHistory"></ul>
+      </div>
+    </section>
+
+    <section class="panel pyq-hub">
+      <h2>PYQ Hub (Subject-Wise Action)</h2>
+      <p>No-login in-app PYQ-style sets are available below for direct practice.</p>
+      <div class="pyq-actions">
+        <button id="startPyqQuant" class="btn secondary">Start Quant PYQ Set</button>
+        <button id="startPyqReasoning" class="btn secondary">Start Reasoning PYQ Set</button>
+        <button id="startPyqEnglish" class="btn secondary">Start English PYQ Set</button>
+        <button id="downloadTemplate" class="btn secondary">Copy Subject-Wise Extraction Template</button>
+      </div>
+      <p id="pyqStatus" class="subtle">Pick a subject button to launch a PYQ set.</p>
+      <div id="pyqPracticeContainer" class="test-container hidden"></div>
+      <ul id="pyqList">
+        <li>RBI does not publicly provide a full official PYQ PDF repository for every cycle.</li>
+        <li>This portal includes no-login PYQ-style sets based on repeated prelims patterns.</li>
+        <li>Use the extraction template to build your own topic-wise bank from any open material you have.</li>
+      </ul>
+      <textarea id="pyqTemplate" readonly class="hidden"></textarea>
+    </section>
+
+    <section class="panel quality-hub">
+      <h2>Accuracy And Quality Guard</h2>
+      <p>This section tracks your trend and collects flagged questions for review.</p>
+      <div class="cutoff-grid">
+        <article class="metric">
+          <h3>Overall Accuracy</h3>
+          <p id="overallAccuracy">-</p>
+        </article>
+        <article class="metric">
+          <h3>Recommended Focus</h3>
+          <p id="focusRecommendation">Waiting for attempts</p>
+        </article>
+        <article class="metric">
+          <h3>Reported Questions</h3>
+          <p id="reportedCount">0</p>
+        </article>
+      </div>
+      <p id="qualityStatus" class="subtle">No quality alerts right now.</p>
+      <ul id="reportedList"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Execution rule: Concepts -> Topic Tests -> Sectional -> Full Mock. Prelims first.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
